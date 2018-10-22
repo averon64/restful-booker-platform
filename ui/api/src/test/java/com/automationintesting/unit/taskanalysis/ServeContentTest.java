@@ -1,4 +1,4 @@
-package com.automationintesting.integration.taskanalysis;
+package com.automationintesting.unit.taskanalysis;
 
 import com.automationintesting.UiApplication;
 import io.restassured.response.Response;
@@ -32,6 +32,5 @@ public class ServeContentTest {
         // a previously saved body in the *.approved.txt file.
         Approvals.verify(response.prettyPrint());
     }
-
 
 }
