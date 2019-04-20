@@ -20,14 +20,29 @@ import static org.junit.Assert.assertThat;
 public class BookingValidationIT {
 
     @Test
-    public void testValidation() {
+    public void testPostValidation() {
         Booking bookingPayload = new Booking.BookingBuilder()
                                         .build();
+
         Response response = given()
             .contentType(ContentType.JSON)
             .body(bookingPayload)
             .when()
             .post("http://localhost:3000/booking/");
+
+        assertThat(response.statusCode(), is(400));
+    }
+
+    @Test
+    public void testPutValidation() {
+        Booking bookingPayload = new Booking.BookingBuilder()
+                .build();
+
+        Response response = given()
+                .contentType(ContentType.JSON)
+                .body(bookingPayload)
+                .when()
+                .put("http://localhost:3000/booking/1");
 
         assertThat(response.statusCode(), is(400));
     }
